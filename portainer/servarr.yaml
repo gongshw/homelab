@@ -91,7 +91,7 @@ services:
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.seerr.rule=Host(`jellyseerr.halfsugar.tech`)"
+      - "traefik.http.routers.seerr.rule=Host(`seerr.halfsugar.tech`)"
       - "traefik.http.routers.seerr.entrypoints=websecure"
       - "traefik.http.routers.seerr.tls.certresolver=letsencrypt"
       - "traefik.http.services.seerr.loadbalancer.server.port=5055"
