@@ -20,6 +20,12 @@ services:
             - browserless  # marked
         networks:
           - nginx_network
+        labels:
+          - "traefik.enable=true"
+          - "traefik.http.routers.rsshub.rule=Host(`rsshub.halfsugar.tech`)"
+          - "traefik.http.routers.rsshub.entrypoints=websecure"
+          - "traefik.http.routers.rsshub.tls.certresolver=letsencrypt"
+          - "traefik.http.services.rsshub.loadbalancer.server.port=1200"
       
     browserless:  # marked
         image: browserless/chrome  # marked

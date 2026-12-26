@@ -13,6 +13,12 @@ services:
     networks:
       - nginx_network      
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.organizr.rule=Host(`organizr.halfsugar.tech`)"
+      - "traefik.http.routers.organizr.entrypoints=websecure"
+      - "traefik.http.routers.organizr.tls.certresolver=letsencrypt"
+      - "traefik.http.services.organizr.loadbalancer.server.port=80"
     logging:
       driver: json-file
       options:

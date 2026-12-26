@@ -19,6 +19,12 @@ services:
       - 8081:8081
     networks:
       - nginx_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.calibre.rule=Host(`calibre.halfsugar.tech`)"
+      - "traefik.http.routers.calibre.entrypoints=websecure"
+      - "traefik.http.routers.calibre.tls.certresolver=letsencrypt"
+      - "traefik.http.services.calibre.loadbalancer.server.port=8080"
     restart: unless-stopped
   calibre-web:
     image: linuxserver/calibre-web:latest
@@ -36,6 +42,12 @@ services:
       - 8083:8083
     networks:
       - nginx_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.calibre-web.rule=Host(`calibre-web.halfsugar.tech`)"
+      - "traefik.http.routers.calibre-web.entrypoints=websecure"
+      - "traefik.http.routers.calibre-web.tls.certresolver=letsencrypt"
+      - "traefik.http.services.calibre-web.loadbalancer.server.port=8083"
     restart: unless-stopped
 
 networks:
