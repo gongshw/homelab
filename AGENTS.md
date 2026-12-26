@@ -4,12 +4,16 @@ Portainer stack files (Docker Compose) for self-hosted services at `*.halfsugar.
 
 ## Two reverse proxies
 
-| Proxy | Port | Auth | Network created |
-|-------|------|------|----------------|
-| **Traefik** (v3.6) — primary | 80, 443 | Cloudflare DNS challenge via `CF_DNS_API_TOKEN` | `traefik_network` |
-| Nginx Proxy Manager | 9443 | Let's Encrypt | `nginx_network` |
+| Proxy | Host ports | Admin UI | TLS | Network created |
+|-------|-----------|----------|-----|----------------|
+| **Traefik** (v3.6) — primary | 80, 443 | `traefik.halfsugar.tech` | Cloudflare DNS challenge via `CF_DNS_API_TOKEN` | `traefik_network` |
+| Nginx Proxy Manager — legacy | none published | `nginx.halfsugar.tech` (proxied by NPM to its own `127.0.0.1:81`) | Let's Encrypt | `nginx_network` |
 
-Both share both networks. Most services connect to `nginx_network` and `traefik_network` (declared `external: true`).
+Both share both networks. Services routed by Traefik connect to `nginx_network` and `traefik_network` (declared `external: true`).
+
+Traefik falls back to NPM for any `*.halfsugar.tech` hostname without a more specific
+router (`traefik/config/fallback-npm.yaml`, priority 1), so a route can be moved from NPM
+to Traefik by adding the label block below without touching DNS or certificates.
 
 ## Deployment order
 
@@ -33,10 +37,10 @@ Immich uses `../stack.env` (relative to `portainer/` — sibling of repo root) f
 ## User/group
 
 Standard: `PUID=1005`, `PGID=1005`. Exceptions:
-- `alist.yaml` — uses `PUID=0`/`PGID=0`
 - `monitoring.yaml` — also sets `user: 1005:1005`
 - `homepage.yaml` — PUID/PGID commented out
 - `servarr.yaml` → `seerr` — image runs as the `node` user (UID 1000); no PUID/PGID, and its config dir must be owned by 1000:1000
+- `open-webui.yaml` — image ignores PUID/PGID (runs as root); `WEBUI_SECRET_KEY_FILE` points into the data dir so sessions survive a container recreate
 
 All services: `TZ=Asia/Shanghai`.
 
@@ -48,6 +52,21 @@ All services: `TZ=Asia/Shanghai`.
 | `immich.yaml` | immich-server, immich-microservices, immich-machine-learning, immich-web, typesense, redis, database, immich-proxy |
 | `monitoring.yaml` | prometheus, grafana, node-exporter, cadvisor |
 | `litellm.yaml` | litellm, db (Postgres) |
+| `aria2.yaml` | aria2-pro, ariang |
+| `calibre.yaml` | calibre, calibre-web |
+| `code-server.yaml` | code-server |
+| `ddns-go.yaml` | ddns-go |
+| `ddns-updater.yaml` | ddns-updater |
+| `freshrss.yaml` | freshrss |
+| `heimdall.yaml` | heimdall |
+| `homepage.yaml` | homepage |
+| `open-webui.yaml` | open-webui |
+| `openlist.yaml` | openlist |
+| `organizr.yaml` | organizr |
+| `qbittorrent.yaml` | qbittorrent |
+| `rsshub.yaml` | rsshub, browserless, redis |
+| `termix.yaml` | termix |
+| `transmission.yaml` | transmission |
 | Infrastructure | `traefik.yaml`, `nginx.yaml`, `watchtower.yaml`, `dockhand.yaml` |
 
 ## Services NOT in this repo
