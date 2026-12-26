@@ -22,8 +22,15 @@ services:
     ports:
       - 8080:8080
     networks:
-      - nginx_network      
+      - nginx_network
+      - traefik_network
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.open-webui.rule=Host(`open-webui.halfsugar.tech`)"
+      - "traefik.http.routers.open-webui.entrypoints=websecure"
+      - "traefik.http.routers.open-webui.tls.certresolver=letsencrypt"
+      - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
     logging:
       driver: json-file
       options:
@@ -32,4 +39,7 @@ services:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true

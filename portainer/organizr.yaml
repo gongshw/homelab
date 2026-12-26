@@ -11,8 +11,15 @@ services:
     # ports:
     #   - 80:80
     networks:
-      - nginx_network      
+      - nginx_network
+      - traefik_network
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.organizr.rule=Host(`organizr.halfsugar.tech`)"
+      - "traefik.http.routers.organizr.entrypoints=websecure"
+      - "traefik.http.routers.organizr.tls.certresolver=letsencrypt"
+      - "traefik.http.services.organizr.loadbalancer.server.port=80"
     logging:
       driver: json-file
       options:
@@ -21,4 +28,7 @@ services:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true
