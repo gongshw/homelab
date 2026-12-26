@@ -36,6 +36,7 @@ Standard: `PUID=1005`, `PGID=1005`. Exceptions:
 - `alist.yaml` — uses `PUID=0`/`PGID=0`
 - `monitoring.yaml` — also sets `user: 1005:1005`
 - `homepage.yaml` — PUID/PGID commented out
+- `servarr.yaml` → `seerr` — image runs as the `node` user (UID 1000); no PUID/PGID, and its config dir must be owned by 1000:1000
 
 All services: `TZ=Asia/Shanghai`.
 
@@ -43,7 +44,7 @@ All services: `TZ=Asia/Shanghai`.
 
 | File | Services |
 |------|----------|
-| `servarr.yaml` | radarr, sonarr, jackett, bazarr, jellyseerr, flaresolverr, prowlarr, lidarr |
+| `servarr.yaml` | radarr, sonarr, jackett, bazarr, seerr, flaresolverr, prowlarr, lidarr |
 | `immich.yaml` | immich-server, immich-microservices, immich-machine-learning, immich-web, typesense, redis, database, immich-proxy |
 | `monitoring.yaml` | prometheus, grafana, node-exporter, cadvisor |
 | `litellm.yaml` | litellm, db (Postgres) |

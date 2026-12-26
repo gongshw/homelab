@@ -74,21 +74,27 @@ services:
       - nginx_network
     ports:
       - 6767:6767/tcp # Allows HTTP access to the internal webserver.
-  jellyseerr:
-    image: fallenbagel/jellyseerr
-    container_name: jellyseerr
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: seerr
+    init: true
     environment:
-      - PUID=1005
-      - PGID=1005
       - LOG_LEVEL=debug
       - TZ=Asia/Shanghai
     networks:
       - nginx_network
+      - traefik_network
     ports:
       - 5055:5055
     volumes:
       - ${CONFIG_ROOT}/jellyseerr/config:/app/config
     restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.seerr.rule=Host(`jellyseerr.halfsugar.tech`)"
+      - "traefik.http.routers.seerr.entrypoints=websecure"
+      - "traefik.http.routers.seerr.tls.certresolver=letsencrypt"
+      - "traefik.http.services.seerr.loadbalancer.server.port=5055"
   flaresolverr:
     image: flaresolverr/flaresolverr
     container_name: flaresolverr
