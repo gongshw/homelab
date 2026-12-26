@@ -74,16 +74,17 @@ services:
       - nginx_network
     ports:
       - 6767:6767/tcp # Allows HTTP access to the internal webserver.
-  jellyseerr:
-    image: fallenbagel/jellyseerr
-    container_name: jellyseerr
+  seerr:
+    image: ghcr.io/seerr-team/seerr:latest
+    container_name: seerr
+    init: true
     environment:
-      - PUID=1005
-      - PGID=1005
       - LOG_LEVEL=debug
       - TZ=Asia/Shanghai
     networks:
-      - nginx_network
+      nginx_network:
+        aliases:
+          - jellyseerr
     ports:
       - 5055:5055
     volumes:

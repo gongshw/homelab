@@ -29,7 +29,7 @@
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/sonarr.png" alt="Sonarr" height="50" title="Sonarr"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/jackett.png" alt="Jackett" height="50" title="Jackett"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/bazarr.png" alt="Bazarr" height="50" title="Bazarr"></a>
-<a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/jellyseerr.png" alt="Jellyseerr" height="50" title="Jellyseerr"></a>
+<a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/seerr.png" alt="Seerr" height="50" title="Seerr"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prowlarr.png" alt="Prowlarr" height="50" title="Prowlarr"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/lidarr.png" alt="Lidarr" height="50" title="Lidarr"></a>
 
