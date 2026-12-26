@@ -119,6 +119,7 @@ services:
       - ${CONFIG_ROOT}/prowlarr/data:/config
     networks:
       - nginx_network
+      - traefik_network
     ports:
       - 9696:9696
     labels:

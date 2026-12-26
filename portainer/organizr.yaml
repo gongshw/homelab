@@ -11,7 +11,8 @@ services:
     # ports:
     #   - 80:80
     networks:
-      - nginx_network      
+      - nginx_network
+      - traefik_network
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
@@ -27,4 +28,7 @@ services:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true

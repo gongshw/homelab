@@ -11,6 +11,7 @@ services:
       - PGID=1005
     networks:
       - nginx_network
+      - traefik_network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.heimdall.rule=Host(`heimdall.halfsugar.tech`)"
@@ -21,4 +22,7 @@ services:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true

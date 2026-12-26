@@ -20,6 +20,7 @@ services:
             - browserless  # marked
         networks:
           - nginx_network
+          - traefik_network
         labels:
           - "traefik.enable=true"
           - "traefik.http.routers.rsshub.rule=Host(`rsshub.halfsugar.tech`)"
@@ -71,4 +72,7 @@ volumes:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true

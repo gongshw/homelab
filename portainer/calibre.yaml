@@ -19,6 +19,7 @@ services:
       - 8081:8081
     networks:
       - nginx_network
+      - traefik_network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.calibre.rule=Host(`calibre.halfsugar.tech`)"
@@ -42,6 +43,7 @@ services:
       - 8083:8083
     networks:
       - nginx_network
+      - traefik_network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.calibre-web.rule=Host(`calibre-web.halfsugar.tech`)"
@@ -53,4 +55,7 @@ services:
 networks:
   nginx_network:
     name: nginx_network
+    external: true
+  traefik_network:
+    name: traefik_network
     external: true
