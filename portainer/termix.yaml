@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   termix:
     image: ghcr.io/lukegus/termix:latest

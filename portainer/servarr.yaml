@@ -1,4 +1,3 @@
-version: '3.5'
 services:
   radarr:
     image: linuxserver/radarr
@@ -87,7 +86,7 @@ services:
     ports:
       - 5055:5055
     volumes:
-      - ${CONFIG_ROOT}/jellyseerr/config:/app/config
+      - ${CONFIG_ROOT}/seerr/config:/app/config
     restart: unless-stopped
     labels:
       - "traefik.enable=true"

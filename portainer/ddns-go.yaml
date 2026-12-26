@@ -1,6 +1,5 @@
-version: "3.3"
 services:
-  homepage:
+  ddns-go:
     image: jeessy/ddns-go:latest
     container_name: ddns-go
     # ports:
