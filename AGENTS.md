@@ -44,6 +44,7 @@ Immich uses `../stack.env` (relative to `portainer/` — sibling of repo root) f
 
 Standard: `PUID=1005`, `PGID=1005`. Exceptions:
 - `monitoring.yaml` — also sets `user: 1005:1005`
+- `monitoring.yaml` → `uptime-kuma` — image ignores PUID/PGID (runs as root); `user: 1005:1005` is set instead, and the data dir must be owned by 1005:1005. v2 needs `UPTIME_KUMA_DB_TYPE=sqlite`; keep the data dir on the NFS export, not the virtiofs share (SQLite WAL needs POSIX locking)
 - `homepage.yaml` — PUID/PGID commented out
 - `servarr.yaml` → `seerr` — image runs as the `node` user (UID 1000); no PUID/PGID, and its config dir must be owned by 1000:1000
 - `open-webui.yaml` — image ignores PUID/PGID (runs as root); `WEBUI_SECRET_KEY_FILE` points into the data dir so sessions survive a container recreate
@@ -56,7 +57,7 @@ All services: `TZ=Asia/Shanghai`.
 |------|----------|
 | `servarr.yaml` | radarr, sonarr, jackett, bazarr, seerr, flaresolverr, prowlarr, lidarr |
 | `immich.yaml` | immich-server, immich-microservices, immich-machine-learning, immich-web, typesense, redis, database, immich-proxy |
-| `monitoring.yaml` | prometheus, grafana, node-exporter, cadvisor |
+| `monitoring.yaml` | prometheus, grafana, node-exporter, cadvisor, uptime-kuma |
 | `litellm.yaml` | litellm, db (Postgres) |
 | `aria2.yaml` | aria2-pro, ariang |
 | `calibre.yaml` | calibre, calibre-web |
