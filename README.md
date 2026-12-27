@@ -75,3 +75,4 @@
 ## Monitoring
 <a href="portainer/monitoring.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prometheus.png" alt="Prometheus" height="50" title="Prometheus"></a>
 <a href="portainer/monitoring.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/grafana.png" alt="Grafana" height="50" title="Grafana"></a>
+<a href="portainer/monitoring.yaml"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/uptime-kuma.png" alt="Uptime Kuma" height="50" title="Uptime Kuma"></a>

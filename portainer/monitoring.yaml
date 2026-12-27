@@ -85,6 +85,36 @@ services:
     - /var/run:/var/run:rw
     - /sys:/sys:ro
     - /var/lib/docker/:/var/lib/docker:ro
+  uptime-kuma:
+    image: louislam/uptime-kuma:2-slim
+    container_name: uptime-kuma
+    user: 1005:1005
+    environment:
+      - TZ=Asia/Shanghai
+      # v2 needs an explicit database choice. SQLite keeps the whole state in one
+      # file under the data dir, so no extra database container is needed.
+      - UPTIME_KUMA_DB_TYPE=sqlite
+    networks:
+      - nginx_network
+      - traefik_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.uptime-kuma.rule=Host(`uptime.halfsugar.tech`)"
+      - "traefik.http.routers.uptime-kuma.entrypoints=websecure"
+      - "traefik.http.routers.uptime-kuma.tls.certresolver=letsencrypt"
+      - "traefik.http.services.uptime-kuma.loadbalancer.server.port=3001"
+    restart: unless-stopped
+    volumes:
+      # SQLite database, uploads and screenshots. Must live on the NFS export
+      # (not the virtiofs share): SQLite WAL needs POSIX locking, which the
+      # virtiofs mount does not support.
+      - ${CONFIG_ROOT}/uptime-kuma:/app/data
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
 
 networks:
   nginx_network:
