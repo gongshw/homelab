@@ -1,0 +1,28 @@
+services:
+  xiaozhi-esp32-server:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-esp32-server
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      # websocket + OTA/vision (host 8000 is taken by portainer)
+      - "8100:8000"
+      - "8003:8003"
+    volumes:
+      - ${CONFIG_ROOT}/xiaozhi-server/data:/opt/xiaozhi-esp32-server/data
+      - ${CONFIG_ROOT}/xiaozhi-server/models/SenseVoiceSmall/model.pt:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall/model.pt
+    networks:
+      - traefik_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+networks:
+  traefik_network:
+    name: traefik_network
+    external: true
