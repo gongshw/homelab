@@ -1,0 +1,32 @@
+services:
+  # open-xiaozhi-client WebUI (小智协议调试客户端, 静态前端 + 内置 node 静态服务)
+  # Image is built locally on the docker host from the npm package:
+  #   FROM node:22-alpine
+  #   RUN npm i -g open-xiaozhi-client-webui@0.1.5
+  #   CMD ["open-xiaozhi-client-webui","--port=14100","--ota=<server ota url>"]
+  open-xiaozhi-client:
+    image: open-xiaozhi-client:0.1.5
+    container_name: open-xiaozhi-client
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+    mem_limit: 128m
+    networks:
+      - traefik_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.xiaozhi-client.rule=Host(`xiaozhi-client.halfsugar.tech`)"
+      - "traefik.http.routers.xiaozhi-client.entrypoints=websecure"
+      - "traefik.http.routers.xiaozhi-client.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.xiaozhi-client.service=xiaozhi-client"
+      - "traefik.http.services.xiaozhi-client.loadbalancer.server.port=14100"
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+networks:
+  traefik_network:
+    name: traefik_network
+    external: true
