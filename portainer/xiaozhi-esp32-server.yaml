@@ -11,16 +11,27 @@ services:
       - xiaozhi-esp32-server-redis
     environment:
       - TZ=Asia/Shanghai
-    ports:
-      # websocket (host 8000 is taken by portainer)
-      - "8100:8000"
-      # vision explain / server http
-      - "8003:8003"
     volumes:
       - ${CONFIG_ROOT}/xiaozhi-server/data:/opt/xiaozhi-esp32-server/data
     mem_limit: 768m
     networks:
       - traefik_network
+    labels:
+      - "traefik.enable=true"
+      # websocket endpoint: /xiaozhi/v1/
+      - "traefik.http.routers.xiaozhi-ws.rule=Host(`xiaozhi.halfsugar.tech`) && PathPrefix(`/xiaozhi/v1`)"
+      - "traefik.http.routers.xiaozhi-ws.entrypoints=websecure"
+      - "traefik.http.routers.xiaozhi-ws.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.xiaozhi-ws.priority=100"
+      - "traefik.http.routers.xiaozhi-ws.service=xiaozhi-ws"
+      - "traefik.http.services.xiaozhi-ws.loadbalancer.server.port=8000"
+      # vision explain / MCP endpoints: /mcp/*
+      - "traefik.http.routers.xiaozhi-mcp.rule=Host(`xiaozhi.halfsugar.tech`) && PathPrefix(`/mcp`)"
+      - "traefik.http.routers.xiaozhi-mcp.entrypoints=websecure"
+      - "traefik.http.routers.xiaozhi-mcp.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.xiaozhi-mcp.priority=100"
+      - "traefik.http.routers.xiaozhi-mcp.service=xiaozhi-mcp"
+      - "traefik.http.services.xiaozhi-mcp.loadbalancer.server.port=8003"
     logging:
       driver: json-file
       options:
@@ -37,8 +48,6 @@ services:
         condition: service_healthy
       xiaozhi-esp32-server-redis:
         condition: service_healthy
-    ports:
-      - "8002:8002"
     environment:
       - TZ=Asia/Shanghai
       - JAVA_TOOL_OPTIONS=-Xms128m -Xmx384m
@@ -54,6 +63,15 @@ services:
     mem_limit: 768m
     networks:
       - traefik_network
+    labels:
+      - "traefik.enable=true"
+      # 智控台 UI + OTA endpoint (/xiaozhi/ota/)
+      - "traefik.http.routers.xiaozhi.rule=Host(`xiaozhi.halfsugar.tech`)"
+      - "traefik.http.routers.xiaozhi.entrypoints=websecure"
+      - "traefik.http.routers.xiaozhi.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.xiaozhi.priority=10"
+      - "traefik.http.routers.xiaozhi.service=xiaozhi-web"
+      - "traefik.http.services.xiaozhi-web.loadbalancer.server.port=8002"
     logging:
       driver: json-file
       options:
