@@ -1,11 +1,9 @@
 services:
   termix:
-    image: ghcr.io/lukegus/termix:latest
+    image: ghcr.io/termix-ssh/termix:latest
     container_name: termix
     restart: unless-stopped
     environment:
-      - PUID=1005
-      - PGID=1005
       - TZ=Asia/Shanghai
       - PORT=8080
     # ports:
