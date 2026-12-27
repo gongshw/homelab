@@ -14,10 +14,13 @@ services:
       # All Duplicati state (server settings + per-job databases).
       - ${CONFIG_ROOT}/duplicati:/data
       # Backup sources, read-only. `-2` paths are the virtiofs shares of VM 101
-      # (the un-suffixed mounts are NFS from CT 100).
-      # /sources/pve-config is filled by pve-config-backup.timer on the PVE host.
-      - ${PVE_CONFIG_SRC:-/mnt/workspace-2/pve-config}:/sources/pve-config:ro
+      # (the un-suffixed /mnt/* mounts are NFS from CT 100).
       - ${STACK_DATA_SRC:-/mnt/docker-compose-data-2}:/sources/docker-compose-data:ro
+      # Live Proxmox host configuration, exported into VM 101 as virtiofs via the
+      # directory mappings `pve-etc` (/etc/pve, pmxcfs) and `pve-cluster`
+      # (/var/lib/pve-cluster, holds config.db).
+      - ${PVE_ETC_SRC:-/mnt/pve-etc}:/sources/pve-etc:ro
+      - ${PVE_CLUSTER_SRC:-/mnt/pve-cluster}:/sources/pve-cluster:ro
     mem_limit: 512m
     networks:
       - traefik_network
