@@ -1,19 +1,105 @@
 services:
+  # Server (websocket + OTA/vision); model config comes from 智控台 (manager-api)
   xiaozhi-esp32-server:
     image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
     container_name: xiaozhi-esp32-server
     restart: unless-stopped
     security_opt:
       - seccomp:unconfined
+    depends_on:
+      - xiaozhi-esp32-server-db
+      - xiaozhi-esp32-server-redis
     environment:
       - TZ=Asia/Shanghai
     ports:
       # websocket (host 8000 is taken by portainer)
       - "8100:8000"
-      # OTA + vision explain
+      # vision explain / server http
       - "8003:8003"
     volumes:
       - ${CONFIG_ROOT}/xiaozhi-server/data:/opt/xiaozhi-esp32-server/data
+    mem_limit: 768m
+    networks:
+      - traefik_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+  # 智控台 (manager-api + manager-web)
+  xiaozhi-esp32-server-web:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:web_latest
+    container_name: xiaozhi-esp32-server-web
+    restart: unless-stopped
+    depends_on:
+      xiaozhi-esp32-server-db:
+        condition: service_healthy
+      xiaozhi-esp32-server-redis:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    environment:
+      - TZ=Asia/Shanghai
+      - JAVA_TOOL_OPTIONS=-Xms128m -Xmx384m
+      - XIAOZHI_SHARED_MCP_BASE_URL=http://xiaozhi-esp32-server:8003
+      - SPRING_DATASOURCE_DRUID_URL=jdbc:mysql://xiaozhi-esp32-server-db:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&connectTimeout=30000&socketTimeout=30000&autoReconnect=true&failOverReadOnly=false&maxReconnects=10
+      - SPRING_DATASOURCE_DRUID_USERNAME=root
+      - SPRING_DATASOURCE_DRUID_PASSWORD=${XIAOZHI_DB_PASSWORD}
+      - SPRING_DATA_REDIS_HOST=xiaozhi-esp32-server-redis
+      - SPRING_DATA_REDIS_PASSWORD=
+      - SPRING_DATA_REDIS_PORT=6379
+    volumes:
+      - ${CONFIG_ROOT}/xiaozhi-server/uploadfile:/uploadfile
+    mem_limit: 768m
+    networks:
+      - traefik_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+  xiaozhi-esp32-server-db:
+    image: mysql:latest
+    container_name: xiaozhi-esp32-server-db
+    restart: unless-stopped
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max-connections=50
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      timeout: 10s
+      interval: 10s
+      retries: 10
+    environment:
+      - TZ=Asia/Shanghai
+      - MYSQL_ROOT_PASSWORD=${XIAOZHI_DB_PASSWORD}
+      - MYSQL_DATABASE=xiaozhi_esp32_server
+    volumes:
+      - ${CONFIG_ROOT}/xiaozhi-server/mysql/data:/var/lib/mysql
+    mem_limit: 512m
+    networks:
+      - traefik_network
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+  xiaozhi-esp32-server-redis:
+    image: redis:8.0
+    container_name: xiaozhi-esp32-server-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    mem_limit: 128m
     networks:
       - traefik_network
     logging:
