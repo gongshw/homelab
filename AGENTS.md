@@ -31,6 +31,12 @@ Required at deploy time (set in Portainer or docker-compose env):
 - `ACME_EMAIL` — Let's Encrypt registration email
 - `WATCHTOWER_HTTP_API_TOKEN`, `WATCHTOWER_NOTIFICATION_URL`
 - `LITELLM_MASTER_KEY`, `LITELLM_SALT_KEY`, `LITELLM_DB_PASSWORD` — LiteLLM
+- `DUPLICATI_UI_PASSWORD` — Duplicati web UI password (stored as a Dockhand secret)
+- `PVE_ETC_SRC`, `PVE_CLUSTER_SRC`, `STACK_DATA_SRC` — optional overrides for Duplicati's
+  read-only source mounts. Defaults are the VM 101 virtiofs paths `/mnt/pve-etc`
+  (directory mapping `pve-etc` → `/etc/pve` on the PVE host), `/mnt/pve-cluster`
+  (`pve-cluster` → `/var/lib/pve-cluster`) and `/mnt/docker-compose-data-2`
+  (the un-suffixed `/mnt/*` mounts are NFS from CT 100).
 
 Immich uses `../stack.env` (relative to `portainer/` — sibling of repo root) for DB credentials and API keys. This file is **not in the repo**.
 
@@ -57,6 +63,7 @@ All services: `TZ=Asia/Shanghai`.
 | `code-server.yaml` | code-server |
 | `ddns-go.yaml` | ddns-go |
 | `ddns-updater.yaml` | ddns-updater |
+| `duplicati.yaml` | duplicati |
 | `freshrss.yaml` | freshrss |
 | `heimdall.yaml` | heimdall |
 | `homepage.yaml` | homepage |
