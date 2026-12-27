@@ -19,8 +19,9 @@
 <a href="portainer/nginx.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nginx-proxy-manager.png" alt="Nginx Proxy Manager" height="50" title="NPM"></a>
 <a href="portainer/traefik.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/traefik.png" alt="Traefik" height="50" title="Traefik"></a>
 <a href="portainer/ddns-updater.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/ddns-updater.png" alt="DDNS Updater" height="50" title="DDNS Updater"></a>
-<a href="https://adguard.com/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/openwrt.png" alt="OpenWRT" height="50" title="OpenWRT"></a>
-<a href="https://openwrt.org/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/adguard-home.png" alt="AdGuard Home" height="50" title="AdGuard"></a>
+<a href="portainer/ddns-go.yaml"><img src="https://github.com/jeessy2.png" alt="DDNS-Go" height="50" title="DDNS-Go"></a>
+<a href="https://openwrt.org/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/openwrt.png" alt="OpenWRT" height="50" title="OpenWRT"></a>
+<a href="https://adguard.com/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/adguard-home.png" alt="AdGuard Home" height="50" title="AdGuard"></a>
 <a href="https://www.wireguard.com/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wireguard.png" alt="WireGuard" height="50" title="WireGuard"></a>
 
 ## TV & Movie
@@ -32,6 +33,10 @@
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/seerr.png" alt="Seerr" height="50" title="Seerr"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prowlarr.png" alt="Prowlarr" height="50" title="Prowlarr"></a>
 <a href="portainer/servarr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/lidarr.png" alt="Lidarr" height="50" title="Lidarr"></a>
+
+## Books
+<a href="portainer/calibre.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/calibre.png" alt="Calibre" height="50" title="Calibre"></a>
+<a href="portainer/calibre.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/calibre-web.png" alt="Calibre-Web" height="50" title="Calibre-Web"></a>
 
 ## Photo
 <a href="portainer/immich.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/immich.png" alt="Immich" height="50" title="Immich"></a>
@@ -47,7 +52,7 @@
 <a href="portainer/aria2.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/ariang.png" alt="Aria2" height="50" title="Aria2"></a>
 
 ## Storage
-<a href="portainer/alist.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/openlist.png" alt="Openlist" height="50" title="Openlist"></a>
+<a href="portainer/openlist.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/openlist.png" alt="Openlist" height="50" title="Openlist"></a>
 
 ## File Manager
 <a href="https://cockpit-project.org/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cockpit.png" alt="Cockpit" height="50" title="Cockpit"></a>
@@ -57,6 +62,12 @@
 <a href="portainer/homepage.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/homepage.png" alt="Homepage" height="50" title="Homepage"></a>
 <a href="portainer/code-server.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/code.png" alt="Code Server" height="50" title="Code Server"></a>
 <a href="portainer/termix.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/termix.png" alt="Termix" height="50" title="Termix"></a>
+<a href="portainer/heimdall.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/heimdall.png" alt="Heimdall" height="50" title="Heimdall"></a>
+<a href="portainer/organizr.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/organizr.png" alt="Organizr" height="50" title="Organizr"></a>
+
+## AI
+<a href="portainer/open-webui.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/open-webui.png" alt="Open WebUI" height="50" title="Open WebUI"></a>
+<a href="portainer/litellm.yaml"><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/litellm.png" alt="LiteLLM" height="50" title="LiteLLM"></a>
 
 ## Monitoring
 <a href="portainer/monitoring.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prometheus.png" alt="Prometheus" height="50" title="Prometheus"></a>
