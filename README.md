@@ -54,6 +54,9 @@
 ## Storage
 <a href="portainer/openlist.yaml"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/openlist.png" alt="Openlist" height="50" title="Openlist"></a>
 
+## Backup
+<a href="portainer/duplicati.yaml"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/duplicati.png" alt="Duplicati" height="50" title="Duplicati"></a>
+
 ## File Manager
 <a href="https://cockpit-project.org/"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/cockpit.png" alt="Cockpit" height="50" title="Cockpit"></a>
 <a href="https://github.com/nextcloud/all-in-one"><img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nextcloud.png" alt="Nextcloud" height="50" title="Nextcloud"></a>

@@ -1,0 +1,39 @@
+services:
+  duplicati:
+    image: duplicati/duplicati:2.4.1.2-stable
+    container_name: duplicati
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      # The image generates a random UI password on first start; this pins it.
+      # Value is a Dockhand secret, never committed.
+      - DUPLICATI__WEBSERVICE_PASSWORD=${DUPLICATI_UI_PASSWORD}
+      # Traefik forwards the public Host header.
+      - DUPLICATI__WEBSERVICE_ALLOWEDHOSTNAMES=*
+    volumes:
+      # All Duplicati state (server settings + per-job databases).
+      - ${CONFIG_ROOT}/duplicati:/data
+      # Backup sources, read-only. `-2` paths are the virtiofs shares of VM 101
+      # (the un-suffixed mounts are NFS from CT 100).
+      # /sources/pve-config is filled by pve-config-backup.timer on the PVE host.
+      - ${PVE_CONFIG_SRC:-/mnt/workspace-2/pve-config}:/sources/pve-config:ro
+      - ${STACK_DATA_SRC:-/mnt/docker-compose-data-2}:/sources/docker-compose-data:ro
+    mem_limit: 512m
+    networks:
+      - traefik_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.duplicati.rule=Host(`duplicati.halfsugar.tech`)"
+      - "traefik.http.routers.duplicati.entrypoints=websecure"
+      - "traefik.http.routers.duplicati.tls.certresolver=letsencrypt"
+      - "traefik.http.services.duplicati.loadbalancer.server.port=8200"
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+networks:
+  traefik_network:
+    name: traefik_network
+    external: true

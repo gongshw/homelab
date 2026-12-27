@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily PVE config staging for Duplicati
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+RandomizedDelaySec=5m
+Persistent=true
+Unit=pve-config-backup.service
+
+[Install]
+WantedBy=timers.target
