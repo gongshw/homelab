@@ -9,6 +9,7 @@ services:
       - UMASK=022
     container_name: openlist
     image: 'openlistteam/openlist:latest'
+    mem_limit: 256m
     networks:
       - traefik_network
     labels:

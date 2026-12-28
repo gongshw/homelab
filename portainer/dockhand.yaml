@@ -6,6 +6,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${CONFIG_ROOT}/dockhand/data:/app/data
+    mem_limit: 768m
     networks:
       - nginx_network
       - traefik_network

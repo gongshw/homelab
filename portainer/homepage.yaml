@@ -11,6 +11,7 @@ services:
     volumes:
       - ${CONFIG_ROOT}/homepage/config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network

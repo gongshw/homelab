@@ -32,6 +32,7 @@ services:
       WATCHTOWER_NOTIFICATION_URL: ${WATCHTOWER_NOTIFICATION_URL}
     # ports:
     #   - "8080:8080"
+    mem_limit: 256m
     networks:
       - nginx_network
 

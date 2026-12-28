@@ -19,6 +19,7 @@ services:
       - ${CONFIG_ROOT}/open-webui/data:/app/backend/data
     ports:
       - 8080:8080
+    mem_limit: 1536m
     networks:
       - nginx_network
       - traefik_network

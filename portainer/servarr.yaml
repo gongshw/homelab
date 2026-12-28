@@ -10,6 +10,7 @@ services:
       - ${CONFIG_ROOT}/radarr/data:/config
       - ${MEDIA_ROOT}:/media
     restart: unless-stopped
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network
@@ -30,6 +31,7 @@ services:
     volumes:
       - ${CONFIG_ROOT}/sonarr/data:/config
       - ${MEDIA_ROOT}:/media #optional
+    mem_limit: 768m
     networks:
       - nginx_network
       - traefik_network
@@ -51,6 +53,7 @@ services:
     volumes:
       - ${CONFIG_ROOT}/jackett/data:/config
       - ${CONFIG_ROOT}/jackett/downloads:/downloads
+    mem_limit: 768m
     networks:
       - nginx_network
     ports:
@@ -69,6 +72,7 @@ services:
       - ${MEDIA_ROOT}/tv:/tv # Location of your TV Shows
       - ${MEDIA_ROOT}/movie:/movies # Location of your movies
       - ${CONFIG_ROOT}/bazarr/config:/config # Bazarr data
+    mem_limit: 512m
     networks:
       - nginx_network
     ports:
@@ -80,6 +84,7 @@ services:
     environment:
       - LOG_LEVEL=debug
       - TZ=Asia/Shanghai
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network
@@ -102,6 +107,7 @@ services:
       - LOG_HTML=${LOG_HTML:-false}
       - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
       - TZ=Asia/Shanghai
+    mem_limit: 1280m
     networks:
       - nginx_network
     ports:
@@ -116,6 +122,7 @@ services:
       - TZ=Asia/Shanghai
     volumes:
       - ${CONFIG_ROOT}/prowlarr/data:/config
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network
@@ -138,6 +145,7 @@ services:
     volumes:
       - ${CONFIG_ROOT}/lidarr/data:/config
       - ${MEDIA_ROOT}:/media
+    mem_limit: 256m
     networks:
       - nginx_network
     ports:

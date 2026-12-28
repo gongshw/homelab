@@ -16,6 +16,7 @@ services:
         depends_on:
             - redis
             - browserless  # marked
+        mem_limit: 512m
         networks:
           - nginx_network
           - traefik_network
@@ -33,6 +34,7 @@ services:
           core:  # marked
             hard: 0  # marked
             soft: 0  # marked
+        mem_limit: 512m
         networks:
           - nginx_network
       
@@ -41,6 +43,7 @@ services:
         restart: always
         volumes:
             - ${CONFIG_ROOT}/rsshub/redis-data:/data
+        mem_limit: 256m
         networks:
           - nginx_network
       

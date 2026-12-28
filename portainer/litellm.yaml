@@ -11,6 +11,7 @@ services:
       - LITELLM_DROP_PARAMS=True
     volumes:
       - ${CONFIG_ROOT}/litellm:/app/config
+    mem_limit: 1536m
     networks:
       - traefik_network
     labels:
@@ -38,6 +39,7 @@ services:
       retries: 10
     volumes:
       - ${CONFIG_ROOT}/litellm/postgres:/var/lib/postgresql/data
+    mem_limit: 256m
     networks:
       - traefik_network
 
