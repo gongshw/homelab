@@ -86,15 +86,28 @@ services:
     # a stack recreate and for 90 minutes after a VM reboot, with Prometheus
     # scraping a dead target the whole time.
     restart: unless-stopped
+    # cAdvisor defaults to a 1s housekeeping interval, which re-walks every
+    # container's filesystem and re-reads its stats once per second. With 44
+    # containers and 545 overlay2 dirs on this VM that burns CPU and makes
+    # RSS climb steadily (measured: 44 MiB -> 162 MiB in 15 min with the
+    # default 1s interval vs. 17 -> 25 MiB with 10s). 10s keeps the container
+    # metrics fresh enough for Prometheus while cutting the per-second churn.
+    # The event store is unbounded by default (100k events/type, kept 24h);
+    # cap it so a long-lived cadvisor cannot accumulate unbounded state.
+    command:
+      - --housekeeping_interval=10s
+      - --event_storage_event_limit=default=1000
+      - --event_storage_age_limit=default=1h
     volumes:
     - /:/rootfs:ro
     - /var/run:/var/run:rw
     - /sys:/sys:ro
     - /var/lib/docker/:/var/lib/docker:ro
-    # Working set peaked at 473 MiB / averaged 389 MiB over 24h. VM 101 has
-    # 6 GB total and its 2 GB swap is fully consumed, so cap cadvisor instead
-    # of letting it grow into the OOM killer.
-    mem_limit: 768m
+    # Headroom for cAdvisor's steady-state RSS (measured 25-60 MiB with the
+    # housekeeping interval above). The previous 768m cap was too tight once
+    # the 1s default was in play: the kernel OOM-killed cadvisor inside its
+    # own cgroup (constraint=CONSTRAINT_MEMCG, anon-rss 780 MB) three times.
+    mem_limit: 1g
   uptime-kuma:
     image: louislam/uptime-kuma:2-slim
     container_name: uptime-kuma
