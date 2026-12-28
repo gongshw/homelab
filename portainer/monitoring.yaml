@@ -80,11 +80,21 @@ services:
       - TZ=Asia/Shanghai
     networks:
       - nginx_network
+    # Without a restart policy the container stays down once it exits: it was
+    # missing here while every other service in this stack had
+    # "restart: unless-stopped". That left cadvisor stopped for ~13 days after
+    # a stack recreate and for 90 minutes after a VM reboot, with Prometheus
+    # scraping a dead target the whole time.
+    restart: unless-stopped
     volumes:
     - /:/rootfs:ro
     - /var/run:/var/run:rw
     - /sys:/sys:ro
     - /var/lib/docker/:/var/lib/docker:ro
+    # Working set peaked at 473 MiB / averaged 389 MiB over 24h. VM 101 has
+    # 6 GB total and its 2 GB swap is fully consumed, so cap cadvisor instead
+    # of letting it grow into the OOM killer.
+    mem_limit: 768m
   uptime-kuma:
     image: louislam/uptime-kuma:2-slim
     container_name: uptime-kuma
