@@ -9,6 +9,7 @@ services:
       - PGID=1005
     volumes:
       - ${CONFIG_ROOT}/ddns-go:/root
+    mem_limit: 128m
     networks:
       - nginx_network
     restart: unless-stopped

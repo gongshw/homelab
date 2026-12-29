@@ -16,6 +16,7 @@ services:
       # - 8080:8080
       # - 8181:8181
       - 8081:8081
+    mem_limit: 768m
     networks:
       - nginx_network
       - traefik_network
@@ -40,6 +41,7 @@ services:
       - "${CONFIG_ROOT}/calibre/config/Calibre Library:/books"
     ports:
       - 8083:8083
+    mem_limit: 1024m
     networks:
       - nginx_network
       - traefik_network

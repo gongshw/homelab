@@ -6,6 +6,7 @@ services:
     environment:
       - PUID=1005
       - PGID=1005
+    mem_limit: 1536m
     networks:
       - nginx_network
       - traefik_network

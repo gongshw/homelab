@@ -9,6 +9,7 @@ services:
       - ${CONFIG_ROOT}/organizr/config:/config
     # ports:
     #   - 80:80
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network

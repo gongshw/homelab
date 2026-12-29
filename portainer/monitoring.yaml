@@ -7,6 +7,7 @@ services:
       - PUID=1005
       - PGID=1005
       - TZ=Asia/Shanghai
+    mem_limit: 1280m
     networks:
       - nginx_network
       - traefik_network
@@ -30,6 +31,7 @@ services:
       - TZ=Asia/Shanghai
       - GF_SERVER_ROOT_URL=https://grafana.halfsugar.tech/
       - GF_INSTALL_PLUGINS=grafana-clock-panel
+    mem_limit: 1536m
     networks:
       - nginx_network
       - traefik_network
@@ -49,6 +51,7 @@ services:
       - PUID=1005
       - PGID=1005
       - TZ=Asia/Shanghai
+    mem_limit: 256m
     networks:
       - nginx_network
     restart: unless-stopped
@@ -65,6 +68,7 @@ services:
     command:
       - '--path.rootfs=/host'
     # network_mode: host
+    mem_limit: 256m
     networks:
       - nginx_network
     pid: host

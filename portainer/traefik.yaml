@@ -29,6 +29,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${CONFIG_ROOT}/traefik/certs:/certs
       - ${CONFIG_ROOT}/traefik/config:/config:z,rshared
+    mem_limit: 256m
     networks:
       - traefik_network
       - nginx_network

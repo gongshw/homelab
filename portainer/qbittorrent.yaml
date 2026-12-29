@@ -9,6 +9,7 @@ services:
     volumes:
       - ${CONFIG_ROOT}/qbittorrent/config:/config
       - ${MEDIA_ROOT}/downloads:/downloads
+    mem_limit: 768m
     networks:
       - nginx_network
       - traefik_network

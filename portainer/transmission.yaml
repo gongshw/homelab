@@ -16,6 +16,7 @@ services:
       - ${CONFIG_ROOT}/transmission/config:/config
       - ${CONFIG_ROOT}/transmission/watch:/watch
       - ${MEDIA_ROOT}/downloads:/downloads
+    mem_limit: 512m
     networks:
       - nginx_network
       - traefik_network

@@ -4,6 +4,7 @@ services:
   ddns-updater:
     image: qmcgaw/ddns-updater
     container_name: ddns-updater
+    mem_limit: 128m
     networks:
       - nginx_network  
     # ports:
