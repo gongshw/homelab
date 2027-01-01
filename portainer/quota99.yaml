@@ -78,8 +78,6 @@ configs:
       LISTEN_PORT = int(os.environ.get("LISTEN_PORT", "9100"))
       POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "120"))
       HTTP_TIMEOUT = int(os.environ.get("HTTP_TIMEOUT", "20"))
-      # Window used for the DeepSeek balance delta (how much was spent in that period).
-      DELTA_WINDOW = int(os.environ.get("DELTA_WINDOW_SECONDS", str(24 * 3600)))
 
 
       class Provider:
@@ -92,19 +90,13 @@ configs:
               self.success = 0.0
               self.last_poll = 0.0
               self.error = ""
-              self.history = []        # [(ts, value)] for balance deltas
 
-          def record(self, rows, value=None):
+          def record(self, rows):
               with self.lock:
                   self.rows = rows
                   self.success = 1.0
                   self.error = ""
                   self.last_poll = time.time()
-                  if value is not None:
-                      self.history.append((self.last_poll, value))
-                      cutoff = self.last_poll - (DELTA_WINDOW * 2)
-                      if len(self.history) > 2:
-                          self.history = [h for h in self.history if h[0] >= cutoff]
 
           def fail(self, message):
               with self.lock:
@@ -174,7 +166,6 @@ configs:
               return
 
           rows = []
-          total_for_delta = 0.0
           for info in infos:
               currency = info.get("currency") or "unknown"
               try:
@@ -187,11 +178,9 @@ configs:
                   "granted": _as_float(info.get("granted_balance")),
                   "topped_up": _as_float(info.get("topped_up_balance")),
               })
-              if currency == "CNY":
-                  total_for_delta = total
 
           rows.append({"available": 1 if payload.get("is_available") else 0})
-          deepseek.record(rows, value=total_for_delta if total_for_delta else None)
+          deepseek.record(rows)
 
 
       def _as_float(value):
@@ -265,7 +254,6 @@ configs:
               success = deepseek.success
               last_poll = deepseek.last_poll
               error = deepseek.error
-              history = list(deepseek.history)
 
           out = [
               "# HELP deepseek_balance_total Total account balance.",
@@ -276,8 +264,6 @@ configs:
               "# TYPE deepseek_balance_topped_up gauge",
               "# HELP deepseek_account_available 1 when the account can currently serve requests.",
               "# TYPE deepseek_account_available gauge",
-              "# HELP deepseek_balance_change_window Balance change over the delta window (negative means it was spent).",
-              "# TYPE deepseek_balance_change_window gauge",
               "# HELP deepseek_balance_scrape_success 1 when the last poll to DeepSeek succeeded, 0 otherwise.",
               "# TYPE deepseek_balance_scrape_success gauge",
               "# HELP deepseek_balance_last_poll_timestamp_seconds Unix time of the last poll attempt.",
@@ -295,18 +281,6 @@ configs:
           for row in rows:
               if "available" in row:
                   out.append(f"deepseek_account_available {row['available']}")
-
-          # Balance delta: current value minus the value DELTA_WINDOW ago.
-          if len(history) >= 2:
-              now_ts, now_val = history[-1]
-              target = now_ts - DELTA_WINDOW
-              base = history[0]
-              for ts, val in history:
-                  if ts <= target:
-                      base = (ts, val)
-                  else:
-                      break
-              out.append(f'deepseek_balance_change_window{{currency="CNY",window_seconds="{DELTA_WINDOW}"}} {now_val - base[1]:.4f}')
 
           out.append(f"deepseek_balance_scrape_success {success}")
           out.append(f"deepseek_balance_last_poll_timestamp_seconds {last_poll:.3f}")
