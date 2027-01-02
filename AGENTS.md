@@ -46,6 +46,7 @@ Standard: `PUID=1005`, `PGID=1005`. Exceptions:
 - `monitoring.yaml` — also sets `user: 1005:1005`
 - `monitoring.yaml` → `uptime-kuma` — image ignores PUID/PGID (runs as root); `user: 1005:1005` is set instead, and its data dir must be owned by 1005:1005. v2 needs `UPTIME_KUMA_DB_TYPE=sqlite`; keep the data dir on the NFS export, not the virtiofs share (SQLite WAL needs POSIX locking)
 - `quota99.yaml` — image ignores PUID/PGID (runs as root); `user: 1005:1005` is set instead. It needs `MINIMAX_API_KEY` (a MiniMax Token Plan `sk-cp-` key) and `DEEPSEEK_API_KEY`, both kept as Dockhand stack secrets and **not** in this repo
+- `quota99.yaml` → `quota99-exporter` — the script lives in `portainer/quota99-exporter.py` and is mounted read-only at `/app/exporter.py` via `configs:`; the compose file only points at it
 - `homepage.yaml` — PUID/PGID commented out
 - `servarr.yaml` → `seerr` — image runs as the `node` user (UID 1000); no PUID/PGID, and its config dir must be owned by 1000:1000
 - `open-webui.yaml` — image ignores PUID/PGID (runs as root); `WEBUI_SECRET_KEY_FILE` points into the data dir so sessions survive a container recreate
@@ -60,6 +61,7 @@ All services: `TZ=Asia/Shanghai`.
 | `immich.yaml` | immich-server, immich-microservices, immich-machine-learning, immich-web, typesense, redis, database, immich-proxy |
 | `monitoring.yaml` | prometheus, grafana, node-exporter, cadvisor, uptime-kuma |
 | `quota99.yaml` | quota99-exporter |
+| `quota99-exporter.py` | (script for `quota99.yaml` — mounted read-only at `/app/exporter.py`) |
 | `litellm.yaml` | litellm, db (Postgres) |
 | `aria2.yaml` | aria2-pro, ariang |
 | `calibre.yaml` | calibre, calibre-web |
@@ -86,6 +88,8 @@ Deployed outside Portainer or elsewhere: Authentik, Jellyfin, PhotoPrism, Nextcl
 ## Notes
 
 - These are Portainer stack definitions (valid docker-compose). Paste YAML into Portainer's "Add Stack" UI. Networks are `external: true` — create them first.
-- No `.gitignore`, no lockfiles, no CI/CD config. Plain YAML only.
+- No `.gitignore`, no lockfiles, no CI/CD config. Plain YAML only, with one exception: a stack that
+  ships a script keeps it next to its compose file as `<stack>-<service>.py`, referenced by
+  `configs: <name>: file: ./<file>.py` (currently `quota99-exporter.py` → `quota99.yaml`).
 - `watchtower` auto-updates all containers and sends notification reports.
 - Most Traefik-routed services use labels for `traefik.enable=true`, `websecure` entrypoint, `letsencrypt` certresolver.
